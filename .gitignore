@@ -6,3 +6,5 @@ run/
 *.dll
 *.pdb
 *.tmp
+*.jar
+!gradle/wrapper/gradle-wrapper.jar

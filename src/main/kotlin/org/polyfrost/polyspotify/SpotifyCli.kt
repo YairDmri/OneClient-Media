@@ -41,41 +41,25 @@ object SpotifyCli {
         if (checkedCli) return cachedCliPath
         checkedCli = true
 
-        val candidates = mutableListOf<String>()
+        val candidates = linkedSetOf<Path>()
 
         val localAppData = System.getenv("LOCALAPPDATA")
         if (!localAppData.isNullOrBlank()) {
-            candidates.add(Paths.get(localAppData, "Microsoft", "WindowsApps", "spotify_cli.exe").toAbsolutePath().toString())
+            candidates.add(Paths.get(localAppData, "Microsoft", "WindowsApps", "spotify_cli.exe").toAbsolutePath())
         }
         val userProfile = System.getenv("USERPROFILE")
         if (!userProfile.isNullOrBlank()) {
-            candidates.add(Paths.get(userProfile, "AppData", "Local", "Microsoft", "WindowsApps", "spotify_cli.exe").toAbsolutePath().toString())
+            candidates.add(Paths.get(userProfile, "AppData", "Local", "Microsoft", "WindowsApps", "spotify_cli.exe").toAbsolutePath())
         }
-        candidates.add("spotify_cli.exe")
-        candidates.add("spotify_cli")
 
-        for (candidate in candidates) {
+        for (candidatePath in candidates) {
+            if (!Files.exists(candidatePath)) continue
+            val candidate = candidatePath.toString()
             try {
                 val proc = ProcessBuilder(candidate, "--version").start()
                 if (proc.waitFor(1500L, TimeUnit.MILLISECONDS) && proc.exitValue() == 0) {
                     cachedCliPath = candidate
                     logger.info("Found working Spotify CLI: {}", candidate)
-                    return candidate
-                }
-                proc.destroyForcibly()
-            } catch (_: Exception) {
-            }
-        }
-
-        val pathEnv = System.getenv("PATH") ?: ""
-        for (entry in pathEnv.split(';')) {
-            if (entry.isBlank()) continue
-            val candidate = Paths.get(entry.trim(), "spotify_cli.exe").toAbsolutePath().toString()
-            try {
-                val proc = ProcessBuilder(candidate, "--version").start()
-                if (proc.waitFor(1500L, TimeUnit.MILLISECONDS) && proc.exitValue() == 0) {
-                    cachedCliPath = candidate
-                    logger.info("Found working Spotify CLI on PATH: {}", candidate)
                     return candidate
                 }
                 proc.destroyForcibly()
