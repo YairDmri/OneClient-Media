@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "id": "polyspotify",
+  "id": "oneclientmedia",
   "version": "1.0.0",
   "name": "Minecraft Music",
   "description": "Lightweight custom music controller UI and Now Playing HUD for OneClient 1.8.9.",
@@ -12,7 +12,7 @@
     "client": [
       {
         "adapter": "kotlin",
-        "value": "org.polyfrost.polyspotify.SpotifyEntrypoint"
+        "value": "dev.oneclient.media.SpotifyEntrypoint"
       }
     ]
   },

@@ -11,10 +11,10 @@ plugins {
 }
 
 version = "1.0.0+1.8.9"
-group = "org.polyfrost"
+group = "dev.oneclient"
 
 base {
-    archivesName = "polyspotify"
+    archivesName = "oneclient-media"
 }
 
 configurations.configureEach {
@@ -93,7 +93,7 @@ tasks.withType<KotlinCompile>().configureEach {
 
 val smtcBridgeSource = file("bridge/smtc-bridge.cs")
 val smtcBridgeOutputDir = layout.buildDirectory.dir("generated/smtc-bridge")
-val smtcBridgeExe = smtcBridgeOutputDir.map { it.file("assets/polyspotify/bin/smtc-bridge.exe") }
+val smtcBridgeExe = smtcBridgeOutputDir.map { it.file("assets/oneclientmedia/bin/smtc-bridge.exe") }
 
 val buildSmtcBridge = tasks.register("buildSmtcBridge") {
     inputs.file(smtcBridgeSource)

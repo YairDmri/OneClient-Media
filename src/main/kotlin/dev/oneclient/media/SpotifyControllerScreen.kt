@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalOneConfigUiApi::class)
 
-package org.polyfrost.polyspotify
+package dev.oneclient.media
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -355,7 +355,7 @@ class SpotifyControllerScreen(previous: Any? = null) : OneConfigComposeScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            name = "/assets/polyspotify/spotify_icon.svg",
+                            name = "/assets/oneclientmedia/spotify_icon.svg",
                             contentDescription = "Minecraft Music",
                             modifier = Modifier.size(22.dp),
                             tint = SpotifyGreen
@@ -372,7 +372,7 @@ class SpotifyControllerScreen(previous: Any? = null) : OneConfigComposeScreen(
                         Spacer(Modifier.weight(1f))
 
                         IconButton(
-                            icon = "/assets/polyspotify/playlists.svg",
+                            icon = "/assets/oneclientmedia/playlists.svg",
                             contentDescription = "Playlists",
                             tooltip = if (showPlaylists || previewPlaylist != null) "Back to Player" else "Your Playlists",
                             selected = showPlaylists || previewPlaylist != null,
@@ -497,7 +497,7 @@ class SpotifyControllerScreen(previous: Any? = null) : OneConfigComposeScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Icon(
-                                    name = "/assets/polyspotify/playlists.svg",
+                                    name = "/assets/oneclientmedia/playlists.svg",
                                     contentDescription = null,
                                     modifier = Modifier.size(13.dp),
                                     tint = dynamicAccent
@@ -574,7 +574,7 @@ class SpotifyControllerScreen(previous: Any? = null) : OneConfigComposeScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             ArrowControlButton(
-                                iconPath = "/assets/polyspotify/arrow_left.svg",
+                                iconPath = "/assets/oneclientmedia/arrow_left.svg",
                                 label = "Previous",
                                 onClick = { SpotifyController.previous() }
                             )
@@ -586,7 +586,7 @@ class SpotifyControllerScreen(previous: Any? = null) : OneConfigComposeScreen(
                             )
                             Spacer(Modifier.width(22.dp))
                             ArrowControlButton(
-                                iconPath = "/assets/polyspotify/arrow_right.svg",
+                                iconPath = "/assets/oneclientmedia/arrow_right.svg",
                                 label = "Next",
                                 onClick = { SpotifyController.next() }
                             )
@@ -620,7 +620,7 @@ class SpotifyControllerScreen(previous: Any? = null) : OneConfigComposeScreen(
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
-                                    name = "/assets/polyspotify/spotify_icon.svg",
+                                    name = "/assets/oneclientmedia/spotify_icon.svg",
                                     contentDescription = null,
                                     modifier = Modifier.size(30.dp),
                                     tint = if (isLaunching) SpotifyGreen else theme.textColorSecondary
@@ -694,7 +694,7 @@ private fun DesktopHeader(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
-            name = "/assets/polyspotify/spotify_icon.svg",
+            name = "/assets/oneclientmedia/spotify_icon.svg",
             contentDescription = "Minecraft Music",
             modifier = Modifier.size(24.dp),
             tint = SpotifyGreen
@@ -922,7 +922,7 @@ private fun DesktopPlaylistSidebarRow(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    name = "/assets/polyspotify/heart.svg",
+                    name = "/assets/oneclientmedia/heart.svg",
                     contentDescription = null,
                     modifier = Modifier.size(14.dp),
                     tint = Color(0xFFE91E63)
@@ -931,7 +931,7 @@ private fun DesktopPlaylistSidebarRow(
         } else {
             CachedCoverArt(
                 uri = playlist.uri,
-                fallbackIcon = "/assets/polyspotify/playlists.svg",
+                fallbackIcon = "/assets/oneclientmedia/playlists.svg",
                 fallbackTint = if (isSelected) SpotifyGreen else theme.textColorSecondary,
                 size = 26.dp,
                 cornerRadius = 6.dp,
@@ -1015,7 +1015,7 @@ private fun DesktopPlayerMainView(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 ArrowControlButton(
-                    iconPath = "/assets/polyspotify/arrow_left.svg",
+                    iconPath = "/assets/oneclientmedia/arrow_left.svg",
                     label = "Previous",
                     onClick = { SpotifyController.previous() }
                 )
@@ -1027,7 +1027,7 @@ private fun DesktopPlayerMainView(
                 )
                 Spacer(Modifier.width(18.dp))
                 ArrowControlButton(
-                    iconPath = "/assets/polyspotify/arrow_right.svg",
+                    iconPath = "/assets/oneclientmedia/arrow_right.svg",
                     label = "Next",
                     onClick = { SpotifyController.next() }
                 )
@@ -1099,7 +1099,7 @@ private fun DesktopBottomBar(
                 )
             } else {
                 Icon(
-                    name = "/assets/polyspotify/music_note.svg",
+                    name = "/assets/oneclientmedia/music_note.svg",
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
                     tint = SpotifyGreen
@@ -1128,7 +1128,7 @@ private fun DesktopBottomBar(
 
         Row(verticalAlignment = Alignment.CenterVertically) {
             ArrowControlButton(
-                iconPath = "/assets/polyspotify/arrow_left.svg",
+                iconPath = "/assets/oneclientmedia/arrow_left.svg",
                 label = "Previous",
                 compact = true,
                 onClick = { SpotifyController.previous() }
@@ -1142,7 +1142,7 @@ private fun DesktopBottomBar(
             )
             Spacer(Modifier.width(8.dp))
             ArrowControlButton(
-                iconPath = "/assets/polyspotify/arrow_right.svg",
+                iconPath = "/assets/oneclientmedia/arrow_right.svg",
                 label = "Next",
                 compact = true,
                 onClick = { SpotifyController.next() }
@@ -1199,7 +1199,7 @@ private fun PlaylistPreviewView(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        name = "/assets/polyspotify/heart.svg",
+                        name = "/assets/oneclientmedia/heart.svg",
                         contentDescription = null,
                         modifier = Modifier.size(20.dp),
                         tint = Color(0xFFE91E63)
@@ -1208,7 +1208,7 @@ private fun PlaylistPreviewView(
             } else {
                 CachedCoverArt(
                     uri = playlist.uri,
-                    fallbackIcon = "/assets/polyspotify/playlists.svg",
+                    fallbackIcon = "/assets/oneclientmedia/playlists.svg",
                     fallbackTint = SpotifyGreen,
                     size = 40.dp,
                     cornerRadius = 8.dp,
@@ -1350,7 +1350,7 @@ private fun SongRowWithArt(
                 )
             } else {
                 Icon(
-                    name = "/assets/polyspotify/music_note.svg",
+                    name = "/assets/oneclientmedia/music_note.svg",
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
                     tint = SpotifyGreen
@@ -1391,7 +1391,7 @@ private fun SongRowWithArt(
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                name = if (isLiked) "/assets/polyspotify/heart.svg" else "/assets/polyspotify/heart_outline.svg",
+                name = if (isLiked) "/assets/oneclientmedia/heart.svg" else "/assets/oneclientmedia/heart_outline.svg",
                 contentDescription = if (isLiked) "Remove from Liked Songs" else "Add to Liked Songs",
                 modifier = Modifier.size(15.dp).scale(heartScale),
                 tint = when {
@@ -1403,7 +1403,7 @@ private fun SongRowWithArt(
         }
         Spacer(Modifier.width(6.dp))
         Icon(
-            name = "/assets/polyspotify/play.svg",
+            name = "/assets/oneclientmedia/play.svg",
             contentDescription = "Play",
             modifier = Modifier.size(13.dp),
             tint = if (hovered) SpotifyGreen else theme.mutedText
@@ -1695,7 +1695,7 @@ private fun PlaylistRow(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    name = "/assets/polyspotify/heart.svg",
+                    name = "/assets/oneclientmedia/heart.svg",
                     contentDescription = null,
                     modifier = Modifier.size(17.dp),
                     tint = Color(0xFFE91E63)
@@ -1704,7 +1704,7 @@ private fun PlaylistRow(
         } else {
             CachedCoverArt(
                 uri = playlist.uri,
-                fallbackIcon = "/assets/polyspotify/playlists.svg",
+                fallbackIcon = "/assets/oneclientmedia/playlists.svg",
                 fallbackTint = if (isActive) SpotifyGreen else theme.textColorSecondary,
                 size = 34.dp,
                 cornerRadius = 8.dp,
@@ -1744,7 +1744,7 @@ private fun PlaylistRow(
         }
 
         Icon(
-            name = "/assets/polyspotify/play.svg",
+            name = "/assets/oneclientmedia/play.svg",
             contentDescription = "Play",
             modifier = Modifier.size(14.dp),
             tint = if (hovered || isActive) accentColor else theme.mutedText
@@ -1824,7 +1824,7 @@ private fun AlbumArtwork(hasArt: Boolean, artRevision: Int) {
             )
         } else {
             Icon(
-                name = "/assets/polyspotify/music_note.svg",
+                name = "/assets/oneclientmedia/music_note.svg",
                 contentDescription = null,
                 modifier = Modifier.size(34.dp),
                 tint = theme.textColorSecondary
@@ -1988,7 +1988,7 @@ private fun PlayPauseButton(
         contentAlignment = Alignment.Center
     ) {
         Icon(
-            name = if (isPlaying) "/assets/polyspotify/pause.svg" else "/assets/polyspotify/play.svg",
+            name = if (isPlaying) "/assets/oneclientmedia/pause.svg" else "/assets/oneclientmedia/play.svg",
             contentDescription = if (isPlaying) "Pause" else "Play",
             modifier = Modifier.size(if (compact) 16.dp else 22.dp),
             tint = Color(0xFF0F1110)
@@ -2075,7 +2075,7 @@ private fun ArtistRow(
     ) {
         CachedCoverArt(
             uri = artist.uri,
-            fallbackIcon = "/assets/polyspotify/music_note.svg",
+            fallbackIcon = "/assets/oneclientmedia/music_note.svg",
             fallbackTint = SpotifyGreen,
             size = 36.dp,
             cornerRadius = 18.dp,
@@ -2102,7 +2102,7 @@ private fun ArtistRow(
         }
         Spacer(Modifier.width(8.dp))
         Icon(
-            name = "/assets/polyspotify/arrow_right.svg",
+            name = "/assets/oneclientmedia/arrow_right.svg",
             contentDescription = "Open Artist Profile",
             modifier = Modifier.size(14.dp),
             tint = if (hovered) SpotifyGreen else theme.mutedText
@@ -2142,7 +2142,7 @@ private fun AlbumRow(
     ) {
         CachedCoverArt(
             uri = album.uri,
-            fallbackIcon = "/assets/polyspotify/playlists.svg",
+            fallbackIcon = "/assets/oneclientmedia/playlists.svg",
             fallbackTint = SpotifyGreen,
             size = 34.dp,
             cornerRadius = 6.dp,
@@ -2168,7 +2168,7 @@ private fun AlbumRow(
         }
         Spacer(Modifier.width(8.dp))
         Icon(
-            name = "/assets/polyspotify/play.svg",
+            name = "/assets/oneclientmedia/play.svg",
             contentDescription = "Play Album",
             modifier = Modifier.size(13.dp),
             tint = if (hovered) SpotifyGreen else theme.mutedText
@@ -2222,7 +2222,7 @@ private fun ArtistProfileView(
             Spacer(Modifier.width(10.dp))
             CachedCoverArt(
                 uri = artist.uri,
-                fallbackIcon = "/assets/polyspotify/music_note.svg",
+                fallbackIcon = "/assets/oneclientmedia/music_note.svg",
                 fallbackTint = SpotifyGreen,
                 size = 46.dp,
                 cornerRadius = 23.dp,

@@ -1,4 +1,4 @@
-package org.polyfrost.polyspotify
+package dev.oneclient.media
 
 import org.polyfrost.oneconfig.api.config.v1.Config
 import org.polyfrost.oneconfig.api.config.v1.annotations.Button
@@ -16,7 +16,7 @@ import org.polyfrost.oneconfig.internal.legacy.KeyCodes
 
 object SpotifyConfig : Config(
     "minecraftmusic.json",
-    "/assets/polyspotify/spotify_icon.svg",
+    "/assets/oneclientmedia/spotify_icon.svg",
     "Minecraft Music",
     Category.QOL
 ) {

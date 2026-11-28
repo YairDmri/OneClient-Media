@@ -1,4 +1,4 @@
-package org.polyfrost.polyspotify
+package dev.oneclient.media
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,10 +33,10 @@ object SpotifyController {
         private set
 
     private val executor = Executors.newSingleThreadScheduledExecutor { r ->
-        Thread(r, "PolySpotify-SMTC").apply { isDaemon = true }
+        Thread(r, "OneClientMedia-SMTC").apply { isDaemon = true }
     }
     private val cliExecutor = Executors.newFixedThreadPool(2) { r ->
-        Thread(r, "PolySpotify-CLI").apply { isDaemon = true }
+        Thread(r, "OneClientMedia-CLI").apply { isDaemon = true }
     }
 
     private val likedTracksCache = ConcurrentHashMap<String, Boolean>()
@@ -125,7 +125,7 @@ object SpotifyController {
             SmtcBridge.stopProcess()
             executor.shutdownNow()
             cliExecutor.shutdownNow()
-        }, "PolySpotify-Shutdown"))
+        }, "OneClientMedia-Shutdown"))
         startPollingLoop()
     }
 

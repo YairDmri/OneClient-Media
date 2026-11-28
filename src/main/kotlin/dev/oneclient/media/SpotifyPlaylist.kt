@@ -1,4 +1,4 @@
-package org.polyfrost.polyspotify
+package dev.oneclient.media
 
 data class SpotifyPlaylist(
     val name: String,

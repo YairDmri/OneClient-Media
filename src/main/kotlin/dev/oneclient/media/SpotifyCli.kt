@@ -1,4 +1,4 @@
-package org.polyfrost.polyspotify
+package dev.oneclient.media
 
 import com.google.gson.JsonParser
 import net.fabricmc.loader.api.FabricLoader
@@ -463,7 +463,7 @@ object SpotifyCli {
             val conn = url.openConnection() as HttpURLConnection
             conn.connectTimeout = 3000
             conn.readTimeout = 4000
-            conn.setRequestProperty("User-Agent", "PolySpotify/1.0")
+            conn.setRequestProperty("User-Agent", "OneClientMedia/1.0")
             if (conn.responseCode == 200) {
                 conn.inputStream.use { input ->
                     val tmp = targetFile.resolveSibling(targetFile.fileName.toString() + ".tmp")

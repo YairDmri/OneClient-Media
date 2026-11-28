@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalOneConfigUiApi::class)
 
-package org.polyfrost.polyspotify
+package dev.oneclient.media
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableFloatStateOf

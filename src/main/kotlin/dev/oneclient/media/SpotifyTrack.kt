@@ -1,4 +1,4 @@
-package org.polyfrost.polyspotify
+package dev.oneclient.media
 
 import java.awt.image.BufferedImage
 import java.io.File

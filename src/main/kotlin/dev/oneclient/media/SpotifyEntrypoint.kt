@@ -1,4 +1,4 @@
-package org.polyfrost.polyspotify
+package dev.oneclient.media
 
 import com.mojang.brigadier.arguments.StringArgumentType
 import net.fabricmc.api.ClientModInitializer
@@ -15,7 +15,7 @@ class SpotifyEntrypoint : ClientModInitializer {
         HudManager.register(
             SpotifyHud(),
             SpotifyConstants.ID,
-            "assets/polyspotify/spotify_icon.svg"
+            "assets/oneclientmedia/spotify_icon.svg"
         )
 
         CommandManager.register(

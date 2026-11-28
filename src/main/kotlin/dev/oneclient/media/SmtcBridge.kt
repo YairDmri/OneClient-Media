@@ -1,4 +1,4 @@
-package org.polyfrost.polyspotify
+package dev.oneclient.media
 
 import com.google.gson.JsonParser
 import net.fabricmc.loader.api.FabricLoader
@@ -88,7 +88,7 @@ object SmtcBridge {
 
     private fun ensureExeExtracted() {
         if (exeExtracted && Files.isRegularFile(exeFile)) return
-        val resource = SmtcBridge::class.java.getResourceAsStream("/assets/polyspotify/bin/smtc-bridge.exe")
+        val resource = SmtcBridge::class.java.getResourceAsStream("/assets/oneclientmedia/bin/smtc-bridge.exe")
             ?: throw IllegalStateException("Missing bundled smtc-bridge.exe resource")
         resource.use { input ->
             val bytes = input.readBytes()
