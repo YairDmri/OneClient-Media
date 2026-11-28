@@ -90,3 +90,78 @@ tasks.withType<JavaCompile>().configureEach {
 tasks.withType<KotlinCompile>().configureEach {
     compilerOptions.jvmTarget = JvmTarget.JVM_25
 }
+
+val smtcBridgeSource = file("bridge/smtc-bridge.cs")
+val smtcBridgeOutputDir = layout.buildDirectory.dir("generated/smtc-bridge")
+val smtcBridgeExe = smtcBridgeOutputDir.map { it.file("assets/polyspotify/bin/smtc-bridge.exe") }
+
+val buildSmtcBridge = tasks.register("buildSmtcBridge") {
+    inputs.file(smtcBridgeSource)
+    outputs.file(smtcBridgeExe)
+
+    doLast {
+        val outFile = smtcBridgeExe.get().asFile
+        outFile.parentFile.mkdirs()
+
+        val isWindows = System.getProperty("os.name").lowercase().contains("win")
+        if (!isWindows) {
+            if (outFile.exists()) {
+                logger.lifecycle("Non-Windows host detected; using pre-generated smtc-bridge.exe at {}", outFile)
+                return@doLast
+            }
+            throw GradleException("Building smtc-bridge.exe from bridge/smtc-bridge.cs requires Windows (.NET Framework csc.exe + Windows.winmd).")
+        }
+
+        val fxDir = file("C:/Windows/Microsoft.NET/Framework64/v4.0.30319")
+        val csc = fxDir.resolve("csc.exe")
+        val sysRuntime = fxDir.resolve("System.Runtime.dll")
+        val winRuntime = fxDir.resolve("System.Runtime.WindowsRuntime.dll")
+        if (!csc.isFile) {
+            throw GradleException("Could not find csc.exe at ${csc.absolutePath}")
+        }
+
+        val unionMetadataDir = file("C:/Program Files (x86)/Windows Kits/10/UnionMetadata")
+        val windowsWinmd = unionMetadataDir
+            .listFiles { f -> f.isDirectory && f.name.firstOrNull()?.isDigit() == true }
+            ?.sortedByDescending { it.name }
+            ?.map { it.resolve("Windows.winmd") }
+            ?.firstOrNull { it.isFile }
+
+        val refs = mutableListOf(
+            "/reference:${sysRuntime.absolutePath}",
+            "/reference:${winRuntime.absolutePath}"
+        )
+        if (windowsWinmd != null) {
+            refs.add("/reference:${windowsWinmd.absolutePath}")
+        } else {
+            val sysWinMd = file("C:/Windows/System32/WinMetadata")
+            listOf("Windows.Foundation.winmd", "Windows.Media.winmd", "Windows.Storage.winmd").forEach { name ->
+                val f = sysWinMd.resolve(name)
+                if (!f.isFile) throw GradleException("Could not find Windows.winmd or ${f.absolutePath}")
+                refs.add("/reference:${f.absolutePath}")
+            }
+        }
+
+        val cmd = listOf(
+            csc.absolutePath,
+            "/nologo",
+            "/optimize+",
+            "/target:exe",
+            "/out:${outFile.absolutePath}"
+        ) + refs + listOf(smtcBridgeSource.absolutePath)
+
+        val proc = ProcessBuilder(cmd)
+            .redirectErrorStream(true)
+            .start()
+        val output = proc.inputStream.bufferedReader().readText()
+        val exit = proc.waitFor()
+        if (exit != 0) {
+            throw GradleException("csc.exe failed (exit $exit):\n$output")
+        }
+    }
+}
+
+tasks.named<ProcessResources>("processResources") {
+    dependsOn(buildSmtcBridge)
+    from(smtcBridgeOutputDir)
+}
