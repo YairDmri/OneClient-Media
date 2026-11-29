@@ -33,7 +33,6 @@ object SmtcBridge {
     private var lastArtTrackKey: String = ""
     private var artRevision: Int = 0
     private var lastExtractedColor: Int = 0xFF1DB954.toInt()
-    private var exeExtracted = false
 
     fun launchBackground(spotifyOnly: Boolean): SpotifyTrack = send("launch-bg", spotifyOnly)
 
@@ -41,8 +40,6 @@ object SmtcBridge {
         if (!isWindows()) {
             return SpotifyTrack(error = "Windows SMTC is only available on Windows")
         }
-
-        ensureExeExtracted()
 
         if (lastSpotifyOnly != spotifyOnly) {
             stopProcess()
@@ -88,7 +85,6 @@ object SmtcBridge {
     }
 
     private fun ensureExeExtracted() {
-        if (exeExtracted && Files.isRegularFile(exeFile)) return
         val resource = SmtcBridge::class.java.getResourceAsStream("/assets/oneclientmedia/bin/smtc-bridge.exe")
             ?: throw IllegalStateException("Missing bundled smtc-bridge.exe resource")
         resource.use { input ->
@@ -102,7 +98,6 @@ object SmtcBridge {
                 Files.move(tmp, exeFile, StandardCopyOption.REPLACE_EXISTING)
             }
         }
-        exeExtracted = true
     }
 
     private fun sha256(bytes: ByteArray): ByteArray =
@@ -113,6 +108,7 @@ object SmtcBridge {
         if (current != null && current.isAlive) return current
 
         stopProcess()
+        ensureExeExtracted()
         val args = mutableListOf(
             exeFile.toAbsolutePath().toString(),
             "daemon",
