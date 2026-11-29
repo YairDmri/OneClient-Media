@@ -9,6 +9,7 @@ import java.net.HttpURLConnection
 import java.net.URI
 import java.nio.charset.StandardCharsets
 import java.nio.file.Files
+import java.nio.file.LinkOption
 import java.nio.file.Path
 import java.nio.file.Paths
 import java.nio.file.StandardCopyOption
@@ -53,7 +54,7 @@ object SpotifyCli {
         }
 
         for (candidatePath in candidates) {
-            if (!Files.exists(candidatePath)) continue
+            if (!Files.exists(candidatePath, LinkOption.NOFOLLOW_LINKS)) continue
             val candidate = candidatePath.toString()
             try {
                 val proc = ProcessBuilder(candidate, "--version").start()
