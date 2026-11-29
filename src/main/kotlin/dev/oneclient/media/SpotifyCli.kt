@@ -458,11 +458,16 @@ object SpotifyCli {
         }
     }
 
+    private fun isAllowedImageHost(host: String?): Boolean {
+        val h = host?.lowercase() ?: return false
+        return h == "i.scdn.co" || h.endsWith(".scdn.co") || h.endsWith(".spotifycdn.com")
+    }
+
     private fun downloadImage(imageUrl: String, targetFile: Path): Boolean {
         return try {
             val uri = URI.create(imageUrl)
             if (!uri.scheme.equals("https", ignoreCase = true) ||
-                !uri.host.equals("i.scdn.co", ignoreCase = true)
+                !isAllowedImageHost(uri.host)
             ) {
                 return false
             }
