@@ -398,6 +398,8 @@ object SpotifyController {
         }
     }
 
+    private val SAFE_SPOTIFY_URI_REGEX = Regex("^spotify:(playlist|album|artist|track|user|collection)(:[A-Za-z0-9]+)+$")
+
     fun openSpotifyWindow() {
         executor.execute {
             openUriQuietly("spotify:")
@@ -405,15 +407,13 @@ object SpotifyController {
     }
 
     private fun openUriQuietly(uri: String) {
+        if (uri != "spotify:" && !SAFE_SPOTIFY_URI_REGEX.matches(uri)) {
+            return
+        }
         try {
             if (Desktop.isDesktopSupported()) {
                 Desktop.getDesktop().browse(URI(uri))
-                return
             }
-        } catch (_: Exception) {
-        }
-        try {
-            ProcessBuilder("cmd", "/c", "start", "", uri).start()
         } catch (_: Exception) {
         }
     }

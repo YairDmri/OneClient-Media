@@ -11,6 +11,7 @@ import java.nio.charset.StandardCharsets
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.StandardCopyOption
+import java.security.MessageDigest
 
 object SmtcBridge {
     private val logger = LogManager.getLogger(SpotifyConstants.NAME)
@@ -92,8 +93,10 @@ object SmtcBridge {
             ?: throw IllegalStateException("Missing bundled smtc-bridge.exe resource")
         resource.use { input ->
             val bytes = input.readBytes()
-            val needsWrite = !Files.isRegularFile(exeFile) || Files.size(exeFile) != bytes.size.toLong()
-            if (needsWrite) {
+            val expectedHash = sha256(bytes)
+            val existingMatches = Files.isRegularFile(exeFile) &&
+                MessageDigest.isEqual(sha256(Files.readAllBytes(exeFile)), expectedHash)
+            if (!existingMatches) {
                 val tmp = dataDir.resolve("smtc-bridge.exe.tmp")
                 Files.write(tmp, bytes)
                 Files.move(tmp, exeFile, StandardCopyOption.REPLACE_EXISTING)
@@ -101,6 +104,9 @@ object SmtcBridge {
         }
         exeExtracted = true
     }
+
+    private fun sha256(bytes: ByteArray): ByteArray =
+        MessageDigest.getInstance("SHA-256").digest(bytes)
 
     private fun ensureProcess(spotifyOnly: Boolean): Process {
         val current = process

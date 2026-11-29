@@ -6,7 +6,7 @@ import org.apache.logging.log4j.LogManager
 import java.io.BufferedReader
 import java.io.InputStreamReader
 import java.net.HttpURLConnection
-import java.net.URL
+import java.net.URI
 import java.nio.charset.StandardCharsets
 import java.nio.file.Files
 import java.nio.file.Path
@@ -459,8 +459,14 @@ object SpotifyCli {
 
     private fun downloadImage(imageUrl: String, targetFile: Path): Boolean {
         return try {
-            val url = URL(imageUrl)
-            val conn = url.openConnection() as HttpURLConnection
+            val uri = URI.create(imageUrl)
+            if (!uri.scheme.equals("https", ignoreCase = true) ||
+                !uri.host.equals("i.scdn.co", ignoreCase = true)
+            ) {
+                return false
+            }
+            val conn = uri.toURL().openConnection() as HttpURLConnection
+            conn.instanceFollowRedirects = false
             conn.connectTimeout = 3000
             conn.readTimeout = 4000
             conn.setRequestProperty("User-Agent", "OneClientMedia/1.0")
@@ -584,18 +590,29 @@ object SpotifyCli {
             pb.redirectErrorStream(true)
             val proc = pb.start()
             val sb = StringBuilder()
-            BufferedReader(InputStreamReader(proc.inputStream, StandardCharsets.UTF_8)).use { reader ->
-                var line = reader.readLine()
-                while (line != null) {
-                    if (sb.isNotEmpty()) sb.append('\n')
-                    sb.append(line)
-                    line = reader.readLine()
+            val readerThread = Thread({
+                try {
+                    BufferedReader(InputStreamReader(proc.inputStream, StandardCharsets.UTF_8)).use { reader ->
+                        var line = reader.readLine()
+                        while (line != null) {
+                            if (sb.isNotEmpty()) sb.append('\n')
+                            sb.append(line)
+                            line = reader.readLine()
+                        }
+                    }
+                } catch (_: Exception) {
                 }
+            }, "OneClientMedia-CliReader").apply {
+                isDaemon = true
+                start()
             }
+
             if (!proc.waitFor(timeoutMs, TimeUnit.MILLISECONDS)) {
                 proc.destroyForcibly()
+                readerThread.join(300L)
                 return null
             }
+            readerThread.join(1000L)
             if (proc.exitValue() == 0) sb.toString() else null
         } catch (e: Exception) {
             logger.debug("spotify_cli failed: {}", e.message)
